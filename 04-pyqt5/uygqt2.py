@@ -10,6 +10,7 @@ class pencerem(QMainWindow):
         self.setWindowTitle("hesap makinesi")
         self.setGeometry(200,200,600,400)
         self.eklentiler()
+        self.setWindowIcon(QIcon("yılan.jpg"))
 
 
     def carpma(self):

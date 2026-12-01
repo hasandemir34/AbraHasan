@@ -7,11 +7,12 @@ from PyQt5.QtGui import QIcon  #yılan iconu koymak için
 class MyWindow(QMainWindow):
     def __init__(self):#ilk başlayan kodlar burda demek 
         super().__init__()#kalıtımın alınmasını sağlar ve aşağıda hazır olarak kullancaz.
+
         self.setWindowTitle("hasan ilk deneme") #ekran ismi ataması
         self.setGeometry(200,200,500,500) #pencere boyutu
         self.setWindowIcon(QIcon('yılan.jpg'))
         self.setToolTip("ilk deneme mouse yazısı") #mouse bi yerde durunca cıkacak yazıyı ayarlıyor.
-        self.UnitUI()
+        self.UnitUI() #diğer eklentileri başlatcak ilk zaman
 
 
     def UnitUI(self):
