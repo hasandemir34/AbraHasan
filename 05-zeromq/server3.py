@@ -1,4 +1,6 @@
 import zmq
+import signal#ctrl+c ile kapama için gerekli
+signal.signal(signal.SIGINT, signal.SIG_DFL)
 
 # ZeroMQ ile mesajlaşmak için gerekli ortamı oluşturur.
 context = zmq.Context()

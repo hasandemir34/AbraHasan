@@ -1,0 +1,17 @@
+
+{
+    "kitaplar": [
+        {
+            "id": 1,
+            "kitap_adi": "Python",
+            "yazar": "Ahmet",
+            "durum": "rafta"
+        },
+        {
+            "id": 2,
+            "kitap_adi": "Java",
+            "yazar": "Mehmet",
+            "durum": "odunc"
+        }
+    ]
+}
