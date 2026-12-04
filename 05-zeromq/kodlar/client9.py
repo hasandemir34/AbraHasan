@@ -8,7 +8,7 @@ from listeleform import Ui_MainWindow
 
 
 # Arka planda ZeroMQ işlemini yapacak sınıf
-class Worker(QThread):
+class Worker(QThread): #Worker, arka planda çalışacak iş parçacığıdır.
 
     cevap = pyqtSignal(dict)
 
@@ -23,8 +23,9 @@ class Worker(QThread):
             socket.send_json({"islem": "veriGetir"})
 
             gelen = socket.recv_json()
+            #Sunucunun yanıtı beklenir ve JSON olarak gelen değişkenine alınır. Yanıt gelene kadar bu iş parçacığı bekler; arayüz iş parçacığı ayrı olduğu için pencere normalde donmaz.
 
-            self.cevap.emit(gelen)
+            self.cevap.emit(gelen) #gelen bilgiyi cevap ismi ile sinyal oluşturup bildiriyor.
 
         finally:
             socket.close()
@@ -41,7 +42,7 @@ class MyApp(QtWidgets.QMainWindow):
         self.ui.setupUi(self)
 
         self.ui.btnlistele.clicked.connect(self.veriGetir)
-        self.ui.btnkapat.clicked.connect(self.close)
+        self.ui.btnkapat.clicked.connect(self.close)#direkt kapatma işlemini yaptı
 
     def veriGetir(self):
 
@@ -50,6 +51,7 @@ class MyApp(QtWidgets.QMainWindow):
         self.worker.cevap.connect(self.ekranaYaz)
 
         self.worker.start()
+        #start() ile arka plan işi başlatılır; bu da Worker.run() metodunu çalıştırır.
 
     def ekranaYaz(self, veri):
 

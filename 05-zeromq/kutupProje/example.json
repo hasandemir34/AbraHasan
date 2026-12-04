@@ -1,0 +1,151 @@
+{
+  "kitaplar": [
+    {
+      "kitapid": 1,
+      "kitapAdi": "Kardeşimin Hikayesi",
+      "kitapYazari": "Zülfü Livaneli",
+      "kitapDurumu": "Rafta",
+      "kitapStok": 10
+    },
+    {
+      "kitapid": 2,
+      "kitapAdi": "Kürk Mantolu Madonna",
+      "kitapYazari": "Sabahattin Ali",
+      "kitapDurumu": "Rafta",
+      "kitapStok": 15
+    },
+    {
+      "kitapid": 3,
+      "kitapAdi": "Suç ve Ceza",
+      "kitapYazari": "Fyodor Dostoyevski",
+      "kitapDurumu": "Ödünçte",
+      "kitapStok": 0
+    },
+    {
+      "kitapid": 4,
+      "kitapAdi": "1984",
+      "kitapYazari": "George Orwell",
+      "kitapDurumu": "Rafta",
+      "kitapStok": 8
+    },
+    {
+      "kitapid": 5,
+      "kitapAdi": "Tutunamayanlar",
+      "kitapYazari": "Oğuz Atay",
+      "kitapDurumu": "Rafta",
+      "kitapStok": 4
+    },
+    {
+      "kitapid": 6,
+      "kitapAdi": "Simyacı",
+      "kitapYazari": "Paulo Coelho",
+      "kitapDurumu": "Rafta",
+      "kitapStok": 11
+    },
+    {
+      "kitapid": 7,
+      "kitapAdi": "Saatleri Ayarlama Enstitüsü",
+      "kitapYazari": "Ahmet Hamdi Tanpınar",
+      "kitapDurumu": "Ödünçte",
+      "kitapStok": 0
+    },
+    {
+      "kitapid": 8,
+      "kitapAdi": "Hayvan Çiftliği",
+      "kitapYazari": "George Orwell",
+      "kitapDurumu": "Rafta",
+      "kitapStok": 20
+    },
+    {
+      "kitapid": 9,
+      "kitapAdi": "İnce Memed 1",
+      "kitapYazari": "Yaşar Kemal",
+      "kitapDurumu": "Rafta",
+      "kitapStok": 6
+    },
+    {
+      "kitapid": 10,
+      "kitapAdi": "Şeker Portakalı",
+      "kitapYazari": "José Mauro de Vasconcelos",
+      "kitapDurumu": "Rafta",
+      "kitapStok": 14
+    },
+    {
+      "kitapid": 11,
+      "kitapAdi": "Serenad",
+      "kitapYazari": "Zülfü Livaneli",
+      "kitapDurumu": "Rafta",
+      "kitapStok": 9
+    },
+    {
+      "kitapid": 12,
+      "kitapAdi": "Dönüşüm",
+      "kitapYazari": "Franz Kafka",
+      "kitapDurumu": "Ödünçte",
+      "kitapStok": 0
+    },
+    {
+      "kitapid": 13,
+      "kitapAdi": "Çalıkuşu",
+      "kitapYazari": "Reşat Nuri Güntekin",
+      "kitapDurumu": "Rafta",
+      "kitapStok": 7
+    },
+    {
+      "kitapid": 14,
+      "kitapAdi": "Satranç",
+      "kitapYazari": "Stefan Zweig",
+      "kitapDurumu": "Rafta",
+      "kitapStok": 18
+    },
+    {
+      "kitapid": 15,
+      "kitapAdi": "Fareler ve İnsanlar",
+      "kitapYazari": "John Steinbeck",
+      "kitapDurumu": "Rafta",
+      "kitapStok": 11
+    },
+    {
+      "kitapid": 16,
+      "kitapAdi": "Beyaz Zambaklar Ülkesinde",
+      "kitapYazari": "Grigory Petrov",
+      "kitapDurumu": "Rafta",
+      "kitapStok": 5
+    },
+    {
+      "kitapid": 17,
+      "kitapAdi": "Uçurtma Avcısı",
+      "kitapYazari": "Khaled Hosseini",
+      "kitapDurumu": "Ödünçte",
+      "kitapStok": 0
+    },
+    {
+      "kitapid": 18,
+      "kitapAdi": "Sefiller",
+      "kitapYazari": "Victor Hugo",
+      "kitapDurumu": "Rafta",
+      "kitapStok": 3
+    },
+    {
+      "kitapid": 19,
+      "kitapAdi": "İçimizdeki Şeytan",
+      "kitapYazari": "Sabahattin Ali",
+      "kitapDurumu": "Rafta",
+      "kitapStok": 9
+    },
+    {
+      "kitapid": 20,
+      "kitapAdi": "Küçük Prens",
+      "kitapYazari": "Antoine de Saint-Exupéry",
+      "kitapDurumu": "Rafta",
+      "kitapStok": 25
+    },
+    {
+      "kitapid": 21,
+      "kitapAdi": "deneme",
+      "kitapYazari": "hasan demir",
+      "kitapDurumu": "Rafta",
+      "kitapStok": 3
+    }
+  ]
+}

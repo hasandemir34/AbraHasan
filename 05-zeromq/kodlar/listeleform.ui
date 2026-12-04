@@ -17,8 +17,8 @@
    <widget class="QPushButton" name="btnlistele">
     <property name="geometry">
      <rect>
-      <x>290</x>
-      <y>180</y>
+      <x>540</x>
+      <y>90</y>
       <width>171</width>
       <height>91</height>
      </rect>
@@ -30,14 +30,24 @@
    <widget class="QPushButton" name="btnkapat">
     <property name="geometry">
      <rect>
-      <x>270</x>
-      <y>340</y>
+      <x>530</x>
+      <y>220</y>
       <width>201</width>
       <height>101</height>
      </rect>
     </property>
     <property name="text">
      <string>sistemi kapat</string>
+    </property>
+   </widget>
+   <widget class="QTableWidget" name="tableWidget">
+    <property name="geometry">
+     <rect>
+      <x>50</x>
+      <y>40</y>
+      <width>331</width>
+      <height>331</height>
+     </rect>
     </property>
    </widget>
   </widget>
