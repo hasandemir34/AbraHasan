@@ -30,7 +30,8 @@ def main():
             pass
         elif(a==4):
             aranan = input("Aranacak kelimeyi girin: ").lower()
-            arama(aranan)
+            tekrar=arama(aranan)
+            print(f"{aranan} kelimesi dosyamızda {tekrar} kez geçiyor.")
         elif(a==5):
             degisen=input("değişmesini istediğiniz kelimeyi girin: ")
             yeniKelime=input("gelmesini istediğiniz kelimeyi girin: ")
