@@ -18,7 +18,7 @@ def main():
             print("Sadece sayı giriniz!")
             continue  # hatalı girişte başa yolluyom döngüyü
 
-        if a == 0:
+        if a == 0 or a=="q":
             print("çıkış yapılıyor")
             break
 
@@ -41,10 +41,10 @@ def main():
                 tekrar = search.arama(aranan)
                 print(f"{aranan} kelimesi dosyamızda {tekrar} kez geçiyor.")
             elif a == 5:
-                degisen = input("değişmesini istediğiniz kelimeyi girin: ")
-                yeniKelime = input("gelmesini istediğiniz kelimeyi girin: ")
-                degistir(degisen,yeniKelime)
-                print("değişlik yapıldı")
+                degisecek = input("değişmesini istediğiniz kelimeyi girin: ")
+                yenisi = input("gelmesini istediğiniz kelimeyi girin: ")
+                a=degistir(degisecek,yenisi)
+                print(f"değişlik yapıldı ve değişen kelime sayısı {a}")
             elif a == 6:
                 pass
 

@@ -1,12 +1,14 @@
 import string
 
+#burada re modülünü kullanmadan yaptık. o yüzden uzun kodlar
+
 def arama(kelime: str):
     with open("metin.txt", "r", encoding="utf-8") as metin:
         icerik = metin.read()
 
     # Büyük harfleri küçült
     icerik = icerik.lower()
-    
+
     # Noktalama işaretlerini temizle
     tablo = str.maketrans("", "", string.punctuation)
     icerik = icerik.translate(tablo)

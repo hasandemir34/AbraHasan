@@ -1,23 +1,21 @@
-import string #bu kütüp noktalamaları silmek için
 
-def degistir(degisecek:str,yenisi:str):
-    with open("metin.txt", "r",encoding="utf-8") as metin:
-        icerik=metin.read()
+import re  #sayma ve değişmeyi oto yapan bir modül bununla kolayca yazcaz.
 
-    icerik = icerik.lower()
-        
-    # Noktalama işaretlerini temizle
-    tablo = str.maketrans("", "", string.punctuation)
-    icerik = icerik.translate(tablo)    
-        # Kelimelere ayır
-    icerik_ayrilmis = icerik.split()
+def degistir(degisecek: str, yenisi: str):
 
-    for a in icerik_ayrilmis:
-        if (degisecek==a):
-            a==yenisi
+    with open("metin.txt", "r", encoding="utf-8") as metin:
+        icerik = metin.read()
 
-    with open("metin.txt", "w",encoding="utf-8") as metin:
-        metin.write(icerik_ayrilmis)
+    # Büyük-küçük harf duyarsız, tam kelime eşleşmesi
+    yeni_icerik, degisim_sayisi = re.subn(
+        rf"\b{re.escape(degisecek)}\b",
+        lambda eslesme: yenisi,
+        icerik,
+        flags=re.IGNORECASE
+    )
 
-            
-    
+    # Değiştirilmiş metni yeni dosyaya kaydet
+    with open("metin.txt", "w", encoding="utf-8") as metin:
+        metin.write(yeni_icerik)
+
+    return degisim_sayisi
