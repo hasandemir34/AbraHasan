@@ -3,6 +3,7 @@ from metinekle import metinekle
 from metinoku import oku
 from replace import degistir
 import analyzer #tüm fonkları içeri aldım uğraşmadan
+import rapor
 
 import time
 
@@ -30,11 +31,21 @@ def main():
         # Seçilen işlem çalıştıktan sonra tekrar / ana menü kontrolü
         while True:
             if a == 1:
+                basla=time.perf_counter()
                 b = input("Metin giriniz: ")
                 metinekle(b)
+                bitis=time.perf_counter()
+                zaman=bitis-basla
+                rapor.metinEkleme(zaman)
                 print("metniniz eklendi")
+                
             elif a == 2:
+                basla=time.perf_counter()
                 print(oku())
+                bitis=time.perf_counter()
+                zaman=bitis-basla
+                rapor.metinOkuma(zaman)
+
             elif a == 3:
                 baslangic = time.perf_counter()
                 kelime_sayisi, encok_gecen = analyzer.analiz()
@@ -44,6 +55,7 @@ def main():
 
                 bitis = time.perf_counter()
                 analiz_suresi = bitis - baslangic
+                rapor.metinAnalizi(analiz_suresi,kelime_sayisi,encok_gecen,cumle_sayisi,ortalamaHarf)
                 print(f"Analiz süresi: {analiz_suresi:.3f} saniye")
                 
                 print("\n--- METİN ANALİZ SONUÇLARI ---")
@@ -58,17 +70,30 @@ def main():
                 print(f"Toplam harf sayısı: {harf_sayisi}")
                 print(f"Ortalama kelime uzunluğu: {ortalamaHarf}")
                 print(f"Cümle sayısı: {cumle_sayisi}")
+
             elif a == 4:
+                basla=time.perf_counter()
                 aranan = input("Aranacak kelimeyi girin: ").lower()
                 tekrar = search.arama(aranan)
+                bitis=time.perf_counter()
+                zaman=bitis-basla
+                rapor.kelimeArama(aranan, tekrar, zaman)
                 print(f"{aranan} kelimesi dosyamızda {tekrar} kez geçiyor.")
+                
             elif a == 5:
+                basla=time.perf_counter()
                 degisecek = input("değişmesini istediğiniz kelimeyi girin: ")
                 yenisi = input("gelmesini istediğiniz kelimeyi girin: ")
                 degisimSayisi=degistir(degisecek,yenisi)
+                bitis=time.perf_counter()
+                zaman=bitis-basla
+                rapor.kelimeDegistirme(degisecek, yenisi, degisimSayisi, zaman)
                 print(f"değişlik yapıldı ve değişen kelime sayısı {degisimSayisi}")
+
             elif a == 6:
-                pass
+                with open("rapor.txt", "r", encoding="utf-8") as dosya:
+                    yazdir=dosya.read()
+                print(yazdir)
 
             while True:
                 secim = input("\nBu işlemi tekrar yapmak için 'T', ana menüye dönmek için 'M' giriniz: ").strip().upper()
