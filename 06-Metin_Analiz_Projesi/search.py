@@ -1,20 +1,24 @@
+import string
 
+def arama(kelime: str):
+    with open("metin.txt", "r", encoding="utf-8") as metin:
+        icerik = metin.read()
 
+    # Büyük harfleri küçült
+    icerik = icerik.lower()
+    
+    # Noktalama işaretlerini temizle
+    tablo = str.maketrans("", "", string.punctuation)
+    icerik = icerik.translate(tablo)
+    kelime = kelime.translate(tablo)
 
-def arama(kelime:str):
-    with open("metin.txt","r",encoding="utf-8") as metin:
-        icerik=metin.read()
+    # Kelimelere ayır
+    icerik_ayrilmis = icerik.split()
 
-    icerik=icerik.lower()
-    icerik_ayrilmis=icerik.split()
-    count=0
+    count = 0
 
     for a in icerik_ayrilmis:
-        if kelime==icerik_ayrilmis[a]:
-            count+=1
+        if kelime == a:
+            count += 1
 
     return count
-        
-
-
-

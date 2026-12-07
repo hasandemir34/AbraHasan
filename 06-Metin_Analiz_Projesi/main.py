@@ -1,4 +1,6 @@
-from search import arama
+import search
+from metinekle import metinekle
+from metinoku import oku
 
 import time
 
@@ -24,13 +26,15 @@ def main():
             break
         elif(a==1):
                 b=input("Metin giriniz: ")   
+                metinekle(b)
+                print("metniniz eklendi")
         elif(a==2):
-            pass
+            oku() 
         elif(a==3):
             pass
         elif(a==4):
             aranan = input("Aranacak kelimeyi girin: ").lower()
-            tekrar=arama(aranan)
+            tekrar=search.arama(aranan)
             print(f"{aranan} kelimesi dosyamızda {tekrar} kez geçiyor.")
         elif(a==5):
             degisen=input("değişmesini istediğiniz kelimeyi girin: ")
