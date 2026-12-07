@@ -1,3 +1,5 @@
+from search import arama
+
 import time
 
 
@@ -6,6 +8,7 @@ import time
 
 
 def main():
+    b=""  #b nin kapsamını genişletmek için en tepeye yazdım.
     while True:
         print("="*50)
         print("METİN ANALİZİ")
@@ -13,37 +16,29 @@ def main():
         print("1 - Metin gir \n2 - TXT dosyasından metin oku \n3 - Metin analizi yap\n4 - Kelime ara \n5 - Kelime değiştir \n6 - İşlem raporunu görüntüle\n0 - Programdan çık ")
         try:
             a=int(input("Seçim: "))
-        except ValueError as e:
-             print("Sadece sayı giriniz!"+ e)
-             
+        except ValueError:
+             print("Sadece sayı giriniz!")
+             continue #hatalı girişte başa yolluyom döngüyü
         if (a==0):
             print( "çıkış yapılıyor")
             break
         elif(a==1):
-            b=input("Metin giriniz: ")
+                b=input("Metin giriniz: ")   
         elif(a==2):
             pass
         elif(a==3):
             pass
         elif(a==4):
-                    pass
+            aranan = input("Aranacak kelimeyi girin: ").lower()
+            arama(aranan)
         elif(a==5):
-                    pass
+            degisen=input("değişmesini istediğiniz kelimeyi girin: ")
+            yeniKelime=input("gelmesini istediğiniz kelimeyi girin: ")
         elif(a==6):
             pass
         else:
             print("Geçerli bir sayı giriniz!")
         
-
-
-
-
-
-
-
-
-
-
 
 
 if __name__ == "__main__": #bunun hata vermememsi için tanımlamadan sonra kullanılması lazım.
