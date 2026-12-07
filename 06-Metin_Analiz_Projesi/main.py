@@ -10,13 +10,17 @@ def main():
         print("="*50)
         print("METİN ANALİZİ")
         print("="*50)
-        print("1 - Metin gir \n2 - TXT dosyasından metin oku \n3 - Metin analizi yap\n4 - Kelime ara \n5 - Kelime değiştir \n6 - İşlem raporunu görüntüle\n0 - Programdan çık \n Seçim: ")
-        a=int(input())
+        print("1 - Metin gir \n2 - TXT dosyasından metin oku \n3 - Metin analizi yap\n4 - Kelime ara \n5 - Kelime değiştir \n6 - İşlem raporunu görüntüle\n0 - Programdan çık ")
+        try:
+            a=int(input("Seçim: "))
+        except ValueError as e:
+             print("Sadece sayı giriniz!"+ e)
+             
         if (a==0):
             print( "çıkış yapılıyor")
             break
         elif(a==1):
-            b=str(input("Metin giriniz: "))
+            b=input("Metin giriniz: ")
         elif(a==2):
             pass
         elif(a==3):
