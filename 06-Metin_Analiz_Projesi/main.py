@@ -2,6 +2,7 @@ import search
 from metinekle import metinekle
 from metinoku import oku
 from replace import degistir
+import analyzer #tüm fonkları içeri aldım uğraşmadan
 
 import time
 
@@ -18,7 +19,7 @@ def main():
             print("Sadece sayı giriniz!")
             continue  # hatalı girişte başa yolluyom döngüyü
 
-        if a == 0 or a=="q":
+        if a == 0:
             print("çıkış yapılıyor")
             break
 
@@ -35,7 +36,28 @@ def main():
             elif a == 2:
                 print(oku())
             elif a == 3:
-                pass
+                baslangic = time.perf_counter()
+                kelime_sayisi, encok_gecen = analyzer.analiz()
+                harf_sayisi = analyzer.toplamHarfsayisi()
+                ortalamaHarf = analyzer.ortalamaUzunluk(kelime_sayisi, harf_sayisi)
+                cumle_sayisi = analyzer.cumleSayisi()
+
+                bitis = time.perf_counter()
+                analiz_suresi = bitis - baslangic
+                print(f"Analiz süresi: {analiz_suresi:.3f} saniye")
+                
+                print("\n--- METİN ANALİZ SONUÇLARI ---")
+                print(f"Toplam kelime sayısı: {kelime_sayisi}")
+
+                if encok_gecen:
+                    kelime, tekrar = encok_gecen[0]
+                    print(f"En çok kullanılan kelime: {kelime} ({tekrar} kez)")
+                else:
+                    print("Metinde kelime bulunamadı.")
+                
+                print(f"Toplam harf sayısı: {harf_sayisi}")
+                print(f"Ortalama kelime uzunluğu: {ortalamaHarf}")
+                print(f"Cümle sayısı: {cumle_sayisi}")
             elif a == 4:
                 aranan = input("Aranacak kelimeyi girin: ").lower()
                 tekrar = search.arama(aranan)
@@ -43,8 +65,8 @@ def main():
             elif a == 5:
                 degisecek = input("değişmesini istediğiniz kelimeyi girin: ")
                 yenisi = input("gelmesini istediğiniz kelimeyi girin: ")
-                a=degistir(degisecek,yenisi)
-                print(f"değişlik yapıldı ve değişen kelime sayısı {a}")
+                degisimSayisi=degistir(degisecek,yenisi)
+                print(f"değişlik yapıldı ve değişen kelime sayısı {degisimSayisi}")
             elif a == 6:
                 pass
 
