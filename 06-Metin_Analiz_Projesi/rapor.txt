@@ -1,1 +1,49 @@
 deneme raporu
+========== METİN OKUMA ==========
+TXT dosyası okundu.
+İşlem süresi: 0.001418 saniye
+
+========== METİN EKLEME ==========
+Metin başarıyla dosyaya eklendi.
+İşlem süresi: 5.770803 saniye
+
+========== METİN EKLEME ==========
+Metin başarıyla dosyaya eklendi.
+İşlem süresi: 4.706226 saniye
+
+========== METİN OKUMA ==========
+TXT dosyası okundu.
+İşlem süresi: 0.000468 saniye
+
+========== METİN ANALİZİ ==========
+Toplam kelime sayısı: 14
+En çok kullanılan kelime: bilal (3 kez)
+Cümle sayısı: 2
+Ortalama kelime uzunluğu: 5.64
+Analiz süresi: 0.001731 saniye
+
+========== KELİME DEĞİŞTİRME ==========
+Eski kelime: bilAl
+Yeni kelime: hasan
+Değiştirilen kelime sayısı: 3
+Değiştirme süresi: 0.000788 saniye
+
+========== METİN ANALİZİ ==========
+Toplam kelime sayısı: 14
+En çok kullanılan kelime: hasan (4 kez)
+Cümle sayısı: 2
+Ortalama kelime uzunluğu: 5.64
+Analiz süresi: 0.001784 saniye
+
+========== KELİME DEĞİŞTİRME ==========
+Eski kelime: python
+Yeni kelime: c++
+Değiştirilen kelime sayısı: 1
+Değiştirme süresi: 0.000791 saniye
+
+========== METİN ANALİZİ ==========
+Toplam kelime sayısı: 14
+En çok kullanılan kelime: hasan (4 kez)
+Cümle sayısı: 2
+Ortalama kelime uzunluğu: 5.29
+Analiz süresi: 0.000674 saniye

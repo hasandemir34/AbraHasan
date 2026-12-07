@@ -31,8 +31,8 @@ def main():
         # Seçilen işlem çalıştıktan sonra tekrar / ana menü kontrolü
         while True:
             if a == 1:
-                basla=time.perf_counter()
                 b = input("Metin giriniz: ")
+                basla=time.perf_counter()
                 metinekle(b)
                 bitis=time.perf_counter()
                 zaman=bitis-basla
@@ -72,8 +72,8 @@ def main():
                 print(f"Cümle sayısı: {cumle_sayisi}")
 
             elif a == 4:
-                basla=time.perf_counter()
                 aranan = input("Aranacak kelimeyi girin: ").lower()
+                basla=time.perf_counter()
                 tekrar = search.arama(aranan)
                 bitis=time.perf_counter()
                 zaman=bitis-basla
@@ -81,14 +81,40 @@ def main():
                 print(f"{aranan} kelimesi dosyamızda {tekrar} kez geçiyor.")
                 
             elif a == 5:
-                basla=time.perf_counter()
-                degisecek = input("değişmesini istediğiniz kelimeyi girin: ")
-                yenisi = input("gelmesini istediğiniz kelimeyi girin: ")
-                degisimSayisi=degistir(degisecek,yenisi)
-                bitis=time.perf_counter()
-                zaman=bitis-basla
-                rapor.kelimeDegistirme(degisecek, yenisi, degisimSayisi, zaman)
-                print(f"değişlik yapıldı ve değişen kelime sayısı {degisimSayisi}")
+
+                degisecek = input("Değişmesini istediğiniz kelimeyi girin: ")
+                yenisi = input("Gelmesini istediğiniz kelimeyi girin: ")
+
+                # Önce kaç tane eşleşme olduğunu buluyoruz.
+                bulunan = search.arama(degisecek)
+
+                print(f"{degisecek} kelimesi metinde {bulunan} kez bulunuyor.")
+
+                
+
+                if bulunan > 0:
+
+                    onay = input("Bu kelimeleri değiştirmek istiyor musunuz? (E/H): ").strip().upper()
+
+                    if onay == "E":
+                        basla = time.perf_counter()
+
+                        degisimSayisi = degistir(degisecek, yenisi)
+
+                        bitis = time.perf_counter()
+                        zaman = bitis - basla
+
+                        rapor.kelimeDegistirme(degisecek, yenisi, degisimSayisi, zaman)
+
+                        print(f"Değişiklik tamamlandı. Değiştirilen kelime sayısı: {degisimSayisi}")
+
+                    elif onay == "H":
+                        print("Kelime değiştirme işlemi iptal edildi.")
+
+                    else:
+                        print("Geçersiz seçim. İşlem iptal edildi.")
+                else:
+                    print("değişecek kelime metinde bulunmamakta")
 
             elif a == 6:
                 with open("rapor.txt", "r", encoding="utf-8") as dosya:

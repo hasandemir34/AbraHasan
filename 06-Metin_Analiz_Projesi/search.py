@@ -8,6 +8,7 @@ def arama(kelime: str):
 
     # Büyük harfleri küçült
     icerik = icerik.lower()
+    kelime = kelime.lower()
 
     # Noktalama işaretlerini temizle
     tablo = str.maketrans("", "", string.punctuation)
