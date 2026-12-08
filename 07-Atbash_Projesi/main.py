@@ -32,7 +32,7 @@ def raporla(islemTür:str,islenenMetin,yazılanMetin,süre:float):
     with open("rapor.txt","a",encoding="utf-8") as rapor:
         rapor.write(f"{islemTür} İşlemi Hakkında \n")
         rapor.write(f"{islenenMetin} doyasındaki yazı {yazılanMetin} dosyasına kayıt edildi.\n")
-        rapor.write(f"Toplam geçen süre:  {süre}\n\n")
+        rapor.write(f"Toplam geçen süre:  {süre:.3f}\n\n")#moktadan sonra 3 hane
 
 #önceki projede kullanılan translate ile hızlıca yapılır ama uzun yoldan yapcam.
 def main():

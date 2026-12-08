@@ -1,0 +1,8 @@
+Şifre Çözme İşlemi Hakkında 
+Metin.txt doyasındaki yazı Sifresiz.txt dosyasına kayıt edildi.
+Toplam geçen süre:  0.0006788000009692041
+
+Şifreleme İşlemi Hakkında 
+Metin.txt doyasındaki yazı Sifreli.txt dosyasına kayıt edildi.
+Toplam geçen süre:  0.001
+
