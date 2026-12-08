@@ -1,4 +1,6 @@
 
+import time
+
 turk_alfabesi_kucuk = [
     'a', 'b', 'c', 'ç', 'd', 'e', 'f', 'g', 'ğ', 'h', 
     'ı', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'ö', 'p', 
@@ -15,17 +17,26 @@ tersten_kucuk=turk_alfabesi_kucuk[::-1]
 tersten_buyuk=turk_alfabesi_buyuk[::-1]
 
 
+def oku(a):
+    with open(a, "r", encoding="utf-8") as metin:
+        gelen = metin.read()
+        return gelen
+    
+def yaz(b,c:str): #write string bekliyor ve bizde gelenleri bir metin içinde kayıt ediyoz.
+   with open(b, "w", encoding="utf-8") as sifreli:
+        sifreli.write(c)
 
 
 
-
-
-
+def raporla(islemTür:str,islenenMetin,yazılanMetin,süre:float):
+    with open("rapor.txt","a",encoding="utf-8") as rapor:
+        rapor.write(f"{islemTür} İşlemi Hakkında \n")
+        rapor.write(f"{islenenMetin} doyasındaki yazı {yazılanMetin} dosyasına kayıt edildi.\n")
+        rapor.write(f"Toplam geçen süre:  {süre}\n\n")
 
 #önceki projede kullanılan translate ile hızlıca yapılır ama uzun yoldan yapcam.
 def main():
 
-     
      while True:
         print("\n--- ATBASH ŞİFRELEME ---")
         print("1 - Şifre çöz")
@@ -35,13 +46,12 @@ def main():
         secim = input("Seçiminiz: ")
 
         if secim == "1":
-            
-            with open("metin.txt", "r", encoding="utf-8") as metin:
-                gelen = metin.read()
 
             sonuc = ""
-
+            basla=time.perf_counter()
+            gelen=oku("metin.txt")
             for a in gelen:
+
                 if a.islower() and a in tersten_kucuk:
                     indexi = tersten_kucuk.index(a)
                     sonuc += turk_alfabesi_kucuk[indexi]
@@ -53,16 +63,18 @@ def main():
                 else:
                     sonuc += a
 
-            with open("sifresiz.txt", "w", encoding="utf-8") as sifreli:
-                sifreli.write(sonuc)
+            yaz("sifresiz.txt",sonuc)
+            bitis=time.perf_counter()
+            zaman=bitis-basla
             print("Verilen şifre çözüldü.")
+            raporla("Şifre Çözme","Metin.txt","Sifresiz.txt",zaman)
 
         elif secim == "2":
 
-            with open("metin.txt", "r", encoding="utf-8") as metin:
-                gelen = metin.read()
-
             sonuc = ""
+            basla=time.perf_counter()
+            gelen=oku("metin.txt")
+           
 
             for a in gelen:
                 if a.islower() and a in turk_alfabesi_kucuk:
@@ -76,16 +88,15 @@ def main():
                 else:
                     sonuc += a
 
-            with open("sifreli.txt", "w", encoding="utf-8") as sifreli:
-                sifreli.write(sonuc)
+            yaz("sifreli.txt",sonuc)
+            bitis=time.perf_counter()
+            zaman=bitis-basla
+            raporla("Şifreleme","Metin.txt","Sifreli.txt",zaman)
             print("Verilen metin şifrelendi")
 
-        
         elif secim == "3":
             print("Programdan çıkılıyor...")
             break
-
-
 
 if __name__=="__main__":
     main()
