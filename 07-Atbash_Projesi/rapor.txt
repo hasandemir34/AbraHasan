@@ -1,8 +1,25 @@
+Şifreleme İşlemi Hakkında 
+İşlem Tarihi: 08.12.2026 17:08:42
+Metin.txt dosyasındaki yazı Sifreli.txt dosyasına kayıt edildi.
+Toplam geçen süre:  0.001
+
 Şifre Çözme İşlemi Hakkında 
-Metin.txt doyasındaki yazı Sifresiz.txt dosyasına kayıt edildi.
-Toplam geçen süre:  0.0006788000009692041
+İşlem Tarihi: 08.12.2026 17:08:51
+Metin.txt dosyasındaki yazı Sifresiz.txt dosyasına kayıt edildi.
+Toplam geçen süre:  0.001
+
+Şifre Çözme İşlemi Hakkında 
+İşlem Tarihi: 08.12.2026 17:09:07
+Metin.txt dosyasındaki yazı Sifresiz.txt dosyasına kayıt edildi.
+Toplam geçen süre:  0.001
+
+Şifre Çözme İşlemi Hakkında 
+İşlem Tarihi: 08.12.2026 17:09:09
+Metin.txt dosyasındaki yazı Sifresiz.txt dosyasına kayıt edildi.
+Toplam geçen süre:  0.001
 
 Şifreleme İşlemi Hakkında 
-Metin.txt doyasındaki yazı Sifreli.txt dosyasına kayıt edildi.
+İşlem Tarihi: 08.12.2026 17:09:10
+Metin.txt dosyasındaki yazı Sifreli.txt dosyasına kayıt edildi.
 Toplam geçen süre:  0.001
 

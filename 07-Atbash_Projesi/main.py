@@ -1,4 +1,4 @@
-
+from datetime import datetime
 import time
 
 turk_alfabesi_kucuk = [
@@ -29,9 +29,11 @@ def yaz(b,c:str): #write string bekliyor ve bizde gelenleri bir metin içinde ka
 
 
 def raporla(islemTür:str,islenenMetin,yazılanMetin,süre:float):
+    tarih_saat = datetime.now().strftime("%d.%m.%Y %H:%M:%S")
     with open("rapor.txt","a",encoding="utf-8") as rapor:
         rapor.write(f"{islemTür} İşlemi Hakkında \n")
-        rapor.write(f"{islenenMetin} doyasındaki yazı {yazılanMetin} dosyasına kayıt edildi.\n")
+        rapor.write(f"İşlem Tarihi: {tarih_saat}\n")
+        rapor.write(f"{islenenMetin} dosyasındaki yazı {yazılanMetin} dosyasına kayıt edildi.\n")
         rapor.write(f"Toplam geçen süre:  {süre:.3f}\n\n")#moktadan sonra 3 hane
 
 #önceki projede kullanılan translate ile hızlıca yapılır ama uzun yoldan yapcam.
