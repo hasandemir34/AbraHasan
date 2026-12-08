@@ -131,5 +131,5 @@ def main():
                 break
 
 
-if __name__ == "__main__":  # bunun hata vermememsi için tanımlamadan sonra kullanılması lazım.
+if __name__ == "__main__":  # bunun hata vermemesi için tanımlamadan sonra kullanılması lazım.
     main()
