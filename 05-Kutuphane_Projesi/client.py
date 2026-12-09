@@ -1,37 +1,40 @@
 import zmq
 import sys
 
-from PyQt5 import QtWidgets
-from kutupform import Ui_MainWindow
+from PyQt5 import QtWidgets  #Pencere, buton, tablo gibi arayüz elemanları
+from kutupform import Ui_MainWindow #Tasarım dosyasından oluşturulan arayüz sınıfı
 from PyQt5.QtWidgets import QMessageBox
-from PyQt5.QtCore import QThread, pyqtSignal
+from PyQt5.QtCore import QThread, pyqtSignal #Ana arayüzden bağımsız çalışan iş parçacığı Qthread
+                                                # pyqt signal Thread ile arayüz arasında bilgi iletimi
 
 
+class Worker(QThread): #qthreadden miras alıyoruz.
 
-class Worker(QThread):
+    #Server'dan başarılı veya normal bir cevap geldiğinde kullanılıyor.
+    cevap_geldi = pyqtSignal(dict)  #başşarılı ise bir dict alıyor
+    hata_geldi = pyqtSignal(str) #hatalı ise hata mesajı döncek
 
-    cevap_geldi = pyqtSignal(dict)
-    hata_geldi = pyqtSignal(str)
+    def __init__(self, istek): #Burada sınıfın kurucusu bulunuyor.
+        #__init__, yeni bir Worker nesnesi oluşturulduğunda otomatik çalışır.
+        super().__init__() #miras alınan üst sınıfın işlemlerinin de çalışmasını sağlıyor. 
+        self.istek = istek #worker(istek) diyip gönderdiklerinde bu satır ile o isteği içeri alıyoz.
 
-    def __init__(self, istek): 
-        super().__init__()  
-        self.istek = istek
-
-    def run(self):
+    def run(self):  #QThread başlatıldığında run() metodu çalıştırılır.
 
         context = zmq.Context()
         socket = context.socket(zmq.REQ)
 
         try:
             socket.setsockopt(zmq.RCVTIMEO, 5000)  # Yanıt bekleme süresini 5 saniyeyle sınırlar. cevap gelmezse hata fırlatcak
-            socket.setsockopt(zmq.SNDTIMEO, 5000)
+            socket.setsockopt(zmq.SNDTIMEO, 5000) #SNDTIMEO: Mesaj gönderme süresini sınırlar.
             socket.connect("tcp://127.0.0.1:5555")
 
             socket.send_json(self.istek)  # İsteği JSON biçiminde sunucuya gönderir.
             
             cevap = socket.recv_json()  # Sunucunun JSON yanıtını bekleyip alır.
             
-            self.cevap_geldi.emit(cevap) 
+            self.cevap_geldi.emit(cevap) #Burada emit() ile sinyal gönderiyoruz. 
+            #Yani Worker diyor ki: "İşlem tamamlandı, cevabı ana arayüze iletiyorum!"
 
         except zmq.error.Again: #ZeroMQ timeout hatasını yakalar.
             self.hata_geldi.emit("Sunucudan zamanında cevap alınamadı.")  
@@ -41,24 +44,26 @@ class Worker(QThread):
             
         finally:
             socket.close()  
-            context.term()
+            context.term() #zeromq ortamı kapatılıyor en sonda
             
             
 
-class pencerem(QtWidgets.QMainWindow):
+class pencerem(QtWidgets.QMainWindow): #QMainWindow sınıfından miras alıyor. Yani bu sınıf 
+                                    #bir masaüstü uygulaması penceresi oluşturacak.
     def __init__(self):
-        super().__init__()
-        self.ui=Ui_MainWindow()
+        super().__init__()#Pencere ekrana gelmeden önce yapılacak ilk hazırlıklar buraya yazılır.
+        self.ui=Ui_MainWindow()#Artık tasarımdaki tüm butonlara ve kutulara self.ui.butonAdi diyerek ulaşabilirsin.
         self.ui.setupUi(self)  #buraya kadar hazır parçaları yazdık ve ekledik.
 
-        self.worker = None #hazır boş nesne oluşturuldu
+        # self.worker = None #hazır boş nesne oluşturuldu (eski yöntem tek tek)
+        self.workers = []
         self.ui.verigiris.setPlaceholderText("Kitap adı, yazar, stok")
 
         self.ui.btncikis.clicked.connect(self.close)#kapatma butonu
         self.ui.btnListele.clicked.connect(self.listele)
         self.ui.btnArama.clicked.connect(self.kitap_ara)
         self.ui.btnEkleme.clicked.connect(self.kitap_ekle)
-        self.ui.tablokitaplar.setSelectionBehavior(QtWidgets.QAbstractItemView.SelectRows)
+        self.ui.tablokitaplar.setSelectionBehavior(QtWidgets.QAbstractItemView.SelectRows)#?
         self.ui.btnOdunc.clicked.connect(self.odunc_al)
         self.ui.btniade.clicked.connect(self.iade_et)
 
@@ -71,12 +76,12 @@ class pencerem(QtWidgets.QMainWindow):
            }
    
            self.worker = Worker(istek)
-           self.worker.cevap_geldi.connect(self.verileri_goster)
-           self.worker.hata_geldi.connect(self.hata_goster)
+           self.worker.cevap_geldi.connect(self.verileri_goster)#Cevap gelirse → verileri_goster() çalışsın.
+           self.worker.hata_geldi.connect(self.hata_goster)#Hata gelirse → hata_goster() çalışsın.
 
            self.worker.start()
 
-    def kitap_ara(self):
+    def kitap_ara(self):#arama isteği gitcek ve içinde de aranacak kelime gidiyo
         arama = self.ui.verigiris.text().strip()
         if not arama:
             self.hata_goster("Aramak için kitap adı veya yazar girin.")
