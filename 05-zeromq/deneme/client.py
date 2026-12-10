@@ -53,15 +53,19 @@ class pencere(QtWidgets.QMainWindow):
 
 
 
-    def istekGonder(self,istek,basari):
+    def istekGonder(self,istek,basarili_olursa):
 
         worker=isci(istek)
-        worker.cevap_geldi.connect(basari)
+        worker.cevap_geldi.connect(basarili_olursa) 
         worker.hata_geldi.connect(self.hataGoster)
 
-        worker.finished.connect(lambda: self.isciler.remove(worker))
+        worker.finished.connect(lambda: self.isciler.remove(worker)) #işi biten isciyi listeden siler. listeden bak tamamen değil.
+            #.finished ile kapandığında sinyal üretilir
+            #lambda ile yerinde küçük fonk tanımlamak için. lambda olmasaydı kod okunurken worker direkt silinir ve kullanılmazdı. bu yüzden paketlem
+            # gibi düşünebilirsin onu 
                 
-        worker.finished.connect(worker.deleteLater)                                               
+        worker.finished.connect(worker.deleteLater)
+        #worker.deleteLater: Qt'ye bu nesneyi uygun zamanda silmesini söyler.                                          
         self.isciler.append(worker)
         worker.start()
         
@@ -81,8 +85,8 @@ class pencere(QtWidgets.QMainWindow):
             self.hataGoster(cevap["hata"])
             return
 
-        hesaplar=cevap.get("hesaplar")
-        if not isinstance(hesaplar, list):
+        hesaplar=cevap.get("hesaplar")# get var Çünkü "hesaplar" anahtarı bulunamazsa hata vermek yerine None döndürür.
+        if not isinstance(hesaplar, list): #isinstance() bir değişkenin belirli bir veri tipinde olup olmadığını kontrol eder. hesaplar list değilse
             self.hataGoster("Sunucudan geçerli hesap listesi alınamadı.")
             return
 
@@ -91,6 +95,7 @@ class pencere(QtWidgets.QMainWindow):
                     ("hesap_no", "Hesap No"),
                     ("bakiye", "Bakiye")
                 ]
+        
         tablo=self.ui.tablelistele
 
         #yukarda yazan tek satır kod alttakinin kısaltılmış halidir.
@@ -101,16 +106,18 @@ class pencere(QtWidgets.QMainWindow):
         
 
         tablo.setColumnCount(len(sutunlar))
-        tablo.setHorizontalHeaderLabels([baslik for _ , baslik in sutunlar])
+        tablo.setHorizontalHeaderLabels([baslik for _ , baslik in sutunlar]) #kolonlar oluştuktan sonra yazılmalı
         tablo.setColumnWidth(0, 50)
         tablo.setColumnWidth(1, 230)
         tablo.setColumnWidth(2, 150)
         tablo.setRowCount(len(hesaplar))
-        tablo.verticalHeader().setVisible(False)
+        tablo.verticalHeader().setVisible(False)#soldaki 1 2 3 kapadım
 
-        for satir, kisi in enumerate(hesaplar):
-                    for sutun, (alan, _) in enumerate(sutunlar):
-                        tablo.setItem(satir, sutun, QtWidgets.QTableWidgetItem(str(kisi.get(alan, ""))))
+
+        #gelen verileri tabloya yazdığımız kısım
+        for satir, kisi in enumerate(hesaplar):  
+            for sutun, (alan, _) in enumerate(sutunlar):
+                tablo.setItem(satir, sutun, QtWidgets.QTableWidgetItem(str(kisi.get(alan, ""))))
 
     def hataGoster(self, mesaj):
         QtWidgets.QMessageBox.critical(self, "Bağlantı hatası", mesaj)

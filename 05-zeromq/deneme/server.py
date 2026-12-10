@@ -18,14 +18,12 @@ while True:
 
     try:
         if istek.get("islem") == "listele":
+
             with (Path(__file__).parent / "hesap.json").open("r", encoding="utf-8") as dosya:
                 cevap = json.load(dosya)
         else:
             cevap = {"hata": "Geçersiz işlem isteği."}
-    except (OSError, json.JSONDecodeError) as hata:
+    except Exception as hata:
         cevap = {"hata": f"Hesap verileri okunamadı: {hata}"}
 
     socket.send_json(cevap)
-
-
-
