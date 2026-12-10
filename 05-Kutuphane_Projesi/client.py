@@ -7,6 +7,7 @@ from PyQt5.QtWidgets import QMessageBox
 from PyQt5.QtCore import QThread, pyqtSignal #Ana arayüzden bağımsız çalışan iş parçacığı Qthread
                                                 # pyqt signal Thread ile arayüz arasında bilgi iletimi
 
+#   WORKER ÇALIŞMA MANTIĞI EKLENMİŞTİ AMA ÇOKLU İŞÇİ ÇALIŞMA MANTIĞI ([]) SONRADAN EKLENDİ TAMAMDIR.
 
 class Worker(QThread): #qthreadden miras alıyoruz.
 
@@ -56,7 +57,7 @@ class pencerem(QtWidgets.QMainWindow): #QMainWindow sınıfından miras alıyor.
         self.ui.setupUi(self)  #buraya kadar hazır parçaları yazdık ve ekledik.
 
         # self.worker = None #hazır boş nesne oluşturuldu (eski yöntem tek tek)
-        self.workers = []
+        self.workers = [] #birden fazla işçi aynı anda çalışsın istiyorum.
         self.ui.verigiris.setPlaceholderText("Kitap adı, yazar, stok")
 
         self.ui.btncikis.clicked.connect(self.close)#kapatma butonu
@@ -68,18 +69,34 @@ class pencerem(QtWidgets.QMainWindow): #QMainWindow sınıfından miras alıyor.
         self.ui.btniade.clicked.connect(self.iade_et)
 
 
+#Bu fonksiyon, arka planda çalışacak işçileri (worker) üreten, iş bitince ortalığı temizleyen 
+# ve hepsini bir arada tutan merkezi bir kontrol masasıdır.
+    def istek_gonder(self, istek, basari_fonksiyonu):
+        worker = Worker(istek)
+        worker.cevap_geldi.connect(basari_fonksiyonu)
+        worker.hata_geldi.connect(self.hata_goster)
+
+        worker.finished.connect(lambda: self.workers.remove(worker))
+        worker.finished.connect(worker.deleteLater)# İşçi işini bitirince bilgisayarın RAM 
+                                                #belleğinden de kendini tamamen siler (hafıza şişmesini önler).
+        self.workers.append(worker)
+        worker.start()
+
 
     def listele(self):
    
-           istek = {
+        istek = {
                "islem": "veriListele"  
            }
-   
-           self.worker = Worker(istek)
-           self.worker.cevap_geldi.connect(self.verileri_goster)#Cevap gelirse → verileri_goster() çalışsın.
-           self.worker.hata_geldi.connect(self.hata_goster)#Hata gelirse → hata_goster() çalışsın.
+        
+        
 
-           self.worker.start()
+   
+        #    self.worker = Worker(istek)
+        #    self.worker.cevap_geldi.connect(self.verileri_goster)#Cevap gelirse → verileri_goster() çalışsın.
+        #    self.worker.hata_geldi.connect(self.hata_goster)#Hata gelirse → hata_goster() çalışsın.
+        #    self.worker.start()
+        self.istek_gonder(istek, self.verileri_goster)
 
     def kitap_ara(self):#arama isteği gitcek ve içinde de aranacak kelime gidiyo
         arama = self.ui.verigiris.text().strip()
@@ -91,10 +108,11 @@ class pencerem(QtWidgets.QMainWindow): #QMainWindow sınıfından miras alıyor.
             "islem": "kitapAra",
             "arama": arama,
         }
-        self.worker = Worker(istek)
-        self.worker.cevap_geldi.connect(self.verileri_goster)
-        self.worker.hata_geldi.connect(self.hata_goster)
-        self.worker.start()
+        # self.worker = Worker(istek)
+        # self.worker.cevap_geldi.connect(self.verileri_goster)
+        # self.worker.hata_geldi.connect(self.hata_goster)
+        # self.worker.start()
+        self.istek_gonder(istek, self.verileri_goster)
 
     def kitap_ekle(self):
         alanlar = [alan.strip() for alan in self.ui.verigiris.text().split(",", 2)]#her kelimenin sonunda eğer boşluk varsa temizler tek satırda
@@ -116,10 +134,11 @@ class pencerem(QtWidgets.QMainWindow): #QMainWindow sınıfından miras alıyor.
             "kitapYazari": alanlar[1],
             "kitapStok": stok,
         }
-        self.worker = Worker(istek)
-        self.worker.cevap_geldi.connect(self.ekleme_sonucu_goster)
-        self.worker.hata_geldi.connect(self.hata_goster)
-        self.worker.start()
+        # self.worker = Worker(istek)
+        # self.worker.cevap_geldi.connect(self.ekleme_sonucu_goster)
+        # self.worker.hata_geldi.connect(self.hata_goster)
+        # self.worker.start()
+        self.istek_gonder(istek, self.ekleme_sonucu_goster)
 
     def odunc_al(self):
         satir = self.ui.tablokitaplar.currentRow()
@@ -129,10 +148,12 @@ class pencerem(QtWidgets.QMainWindow): #QMainWindow sınıfından miras alıyor.
 
         kitap_id = int(self.ui.tablokitaplar.item(satir, 0).text())
         istek = {"islem": "oduncAl", "kitapid": kitap_id}
-        self.worker = Worker(istek)
-        self.worker.cevap_geldi.connect(self.odunc_sonucu_goster)
-        self.worker.hata_geldi.connect(self.hata_goster)
-        self.worker.start()
+        # self.worker = Worker(istek)
+        # self.worker.cevap_geldi.connect(self.odunc_sonucu_goster)
+        # self.worker.hata_geldi.connect(self.hata_goster)
+        # self.worker.start()
+        self.istek_gonder(istek, self.odunc_sonucu_goster)
+
 
     def iade_et(self):
         satir = self.ui.tablokitaplar.currentRow()
@@ -142,10 +163,11 @@ class pencerem(QtWidgets.QMainWindow): #QMainWindow sınıfından miras alıyor.
 
         kitap_id = int(self.ui.tablokitaplar.item(satir, 0).text())
         istek = {"islem": "iadeEt", "kitapid": kitap_id}
-        self.worker = Worker(istek)
-        self.worker.cevap_geldi.connect(self.iade_sonucu_goster)
-        self.worker.hata_geldi.connect(self.hata_goster)
-        self.worker.start()
+        # self.worker = Worker(istek)
+        # self.worker.cevap_geldi.connect(self.iade_sonucu_goster)
+        # self.worker.hata_geldi.connect(self.hata_goster)
+        # self.worker.start()
+        self.istek_gonder(istek, self.iade_sonucu_goster)
 
     def odunc_sonucu_goster(self, cevap):
         if "hata" in cevap:
@@ -173,9 +195,9 @@ class pencerem(QtWidgets.QMainWindow): #QMainWindow sınıfından miras alıyor.
             self.hata_goster("Sunucudan geçersiz yanıt alındı.")
 
     def verileri_goster(self, cevap):
-        # if "hata" in cevap:
-        #     self.hata_goster(cevap["hata"])
-        #     return
+        if "hata" in cevap:
+            self.hata_goster(cevap["hata"])
+            return
 
         kitaplar = cevap.get("kitaplar")
 
@@ -195,8 +217,8 @@ class pencerem(QtWidgets.QMainWindow): #QMainWindow sınıfından miras alıyor.
             ("kitapDurumu", "Durum"),
             ("kitapStok", "Stok"),
         ]
+
         tablo = self.ui.tablokitaplar
-        tablo.setColumnCount(len(sutunlar))
         tablo.setHorizontalHeaderLabels([baslik for _, baslik in sutunlar])
         tablo.setColumnWidth(0, 25)
         tablo.setColumnWidth(1, 180)
@@ -211,7 +233,20 @@ class pencerem(QtWidgets.QMainWindow): #QMainWindow sınıfından miras alıyor.
 
     def hata_goster(self, hata):
         QMessageBox.warning(self, "Hata", hata)
-             
+
+
+#pencere kapatılırken arka planda çalışan işçileri güvenli şekilde durdurup programın çökmeden kapanmasını sağlar.
+    def closeEvent(self, event):#kullanıcı X e basınca oto tetiklenir
+
+        for worker in self.workers:
+            worker.quit() #Bitir ve çık" emrini verir (beklemez).
+            worker.wait()#işçinin çıkmasını bekler. o çıkınca dükkan kapanır.
+        event.accept()#Tüm işçiler güvenli şekilde kapatıldı, şimdi pencerenin kapanmasına izin veriyorum" 
+                            #der ve uygulamayı kapatır.
+
+
+
+                
 def app():
     app=QtWidgets.QApplication(sys.argv)
     win=pencerem()
