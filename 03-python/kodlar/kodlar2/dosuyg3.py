@@ -1,15 +1,16 @@
 
 import json
-from pathlib import Path  # os kullanmıştık ama bu da kullanılıyormuş.
+from pathlib import Path  # os kullanmıştık ama bu da kullanılıyormuş. bunu da bilmek lazım.
 
-BILGI_DOSYASI = Path(__file__).resolve().with_name("bilgi.json")
+BILGI_DOSYASI = Path(__file__).resolve().with_name("bilgi.json")#anlık konum + dosya ismi
 
 def verileriOku():
     if not BILGI_DOSYASI.exists():
         return {}
 
     with open(BILGI_DOSYASI, "r", encoding="utf-8") as dosya:
-        icerik = dosya.read().strip()  # strip dosyadaki yazıyı okur, baştaki/sondaki boşlukları siler
+        icerik = dosya.read().strip()  # strip baştaki/sondaki boşlukları siler
+        #read () ile doğrudan bir metine çevirirsin içeriği
 
     if icerik:
         return json.loads(icerik)  # icerik bir str olduğu için loads kullanıyoruz
@@ -28,7 +29,7 @@ def maasGir():
             veriler["maas"] = a
 
             with open(BILGI_DOSYASI, "w", encoding="utf-8") as bilgi: #güncel bilgileri yazıyoruz
-                json.dump(veriler, bilgi, indent=4)
+                json.dump(veriler, bilgi, indent=4)  #dumpS olsaydı str yazıyoz demek olurdu.
             print("maaş girildi")
                 
         except ValueError:
@@ -40,7 +41,7 @@ def gelirGir():
     veriler = verileriOku()
 
     veriler["gelir"] = veriler.get("gelir", 0) + a  #bu sayede yeni gelir eklenirse toplanıp yazılacak, üstüne yazma biter.
-
+    #.get ile gelir değişkeni yoksa hata vermez ve 0 döner default olarak öğrenmiştik 
     with open(BILGI_DOSYASI, "w", encoding="utf-8") as bilgi:
         json.dump(veriler, bilgi, indent=4)
 

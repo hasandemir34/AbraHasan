@@ -1,6 +1,12 @@
 urunler = [  #bu bir dictinary ve bunun üstündeyiz.
-    {"urunAdi": "Hp Victus", "fiyat": 32999},
-    {"urunAdi": "Lenovo ThinkPad", "fiyat": 25499},
+    {
+        "urunAdi": "Hp Victus",
+        "fiyat": 32999
+      },
+    {
+        "urunAdi": "Lenovo ThinkPad",
+        "fiyat": 25499
+      },
     {"urunAdi": "Apple Macbook", "fiyat": 49999},
     {"urunAdi": "Huawei Matebook", "fiyat": 26999},
     {"urunAdi": "Casper Nirvana", "fiyat": 20000}
@@ -25,5 +31,5 @@ for b in urunler:  #2 fiyat aralığındaki ürünler
 kelime=input("aradığın ürünü gir: ")
 
 for urun in urunler:
-    if(urun["urunAdi"].lower().find(kelime.lower()) > -1): #bu da bulmaya yarıyor find methodu
+    if(urun["urunAdi"].lower().find(kelime.lower()) > -1): #bu da bulmaya yarıyor find methodu bulamaz ise -1 döncektir
         print(f"{urun['urunAdi']}")

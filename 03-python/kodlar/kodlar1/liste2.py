@@ -2,7 +2,7 @@ satislar=[100,200,300,400,500]
 kiisler=["hasan","ali","mamo","bilo","merve"]
 satislar.append(999)
 print(satislar)
-satislar.pop()
+satislar.pop()  # en sonundaki elemanı listeden siler ve sildiği o elemanı sana geri verir (döndürür).
 print(satislar)
 
 

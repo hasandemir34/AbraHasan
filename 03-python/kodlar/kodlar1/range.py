@@ -18,7 +18,7 @@ for a in range(10,280,5):
 markalar=["bmw","togg","toyota"]
 obj=enumerate(markalar,1)#ilk değere ne vereceğini seçiyorum önden.
 print(list(obj))  #bir liste içine alıp ekrana basıyorum. 
-
+#markalar listesinin içindeki her elemanın başına bir sıra numarası ekler
 
 for ali,marka in enumerate(markalar,1):
     print(f"{ali}-{marka}")
@@ -27,3 +27,4 @@ for ali,marka in enumerate(markalar,1):
 isim=["ali","ahemy","bilo","reis"]
 no=[10,25,44]
 print(list(zip(isim,no))) #2 tane listeyi direkt birleştirdik.
+#[('ali', 10), ('ahemy', 25), ('bilo', 44)]

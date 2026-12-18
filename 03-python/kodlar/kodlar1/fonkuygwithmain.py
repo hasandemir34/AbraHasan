@@ -3,7 +3,7 @@ bakiye = 0
 
 
 def paracek(a):
-    global bakiye, ekHesap
+    global bakiye, ekHesap #dışardakine tesir etcez 
 
     if a <= 0:
         print("Geçerli bir tutar gir!")
