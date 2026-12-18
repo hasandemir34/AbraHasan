@@ -1,8 +1,11 @@
 import json
 import zmq
 import signal
+from pathlib import Path
+
 signal.signal(signal.SIGINT,signal.SIG_DFL)
 
+veri_dosyasi = Path(__file__).with_name("example.json")
 
 context = zmq.Context()
 socket = context.socket(zmq.REP)
@@ -15,7 +18,7 @@ while True:
 
     istek = socket.recv_json()#gelen json ile istek kabul edilir.
 
-    with open("example.json", "r", encoding="utf-8") as dosya:
+    with veri_dosyasi.open("r", encoding="utf-8") as dosya:
         veriler = json.load(dosya) #Dosyanın içindeki bilgileri Python verisine dönüştürüyor.
 
     if istek["islem"] == "veriListele":
@@ -46,7 +49,7 @@ while True:
             "kitapStok": stok,
         })
 
-        with open("example.json", "w", encoding="utf-8") as dosya:
+        with veri_dosyasi.open("w", encoding="utf-8") as dosya:
             json.dump(veriler, dosya, ensure_ascii=False, indent=2)
 
         cevap = {"durum": "basarili", "mesaj": "Kitap başarıyla eklendi."}
@@ -66,7 +69,7 @@ while True:
             kitap["kitapStok"] -= 1
             kitap["kitapDurumu"] = "Rafta" if kitap["kitapStok"] > 0 else "Ödünçte"
 
-            with open("example.json", "w", encoding="utf-8") as dosya:
+            with veri_dosyasi.open("w", encoding="utf-8") as dosya:
                 json.dump(veriler, dosya, ensure_ascii=False, indent=2)
 
             cevap = {"durum": "basarili", "mesaj": "Kitap ödünç verildi."}
@@ -85,7 +88,7 @@ while True:
             kitap["kitapStok"] += 1
             kitap["kitapDurumu"] = "Rafta"
 
-            with open("example.json", "w", encoding="utf-8") as dosya:
+            with veri_dosyasi.open("w", encoding="utf-8") as dosya:
                 json.dump(veriler, dosya, ensure_ascii=False, indent=2)
 
             cevap = {"durum": "basarili", "mesaj": "Kitap iade alındı."}

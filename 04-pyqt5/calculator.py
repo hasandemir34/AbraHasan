@@ -12,6 +12,7 @@ class myApp(QtWidgets.QMainWindow):
         super().__init__()
         self.ui=Ui_MainWindow() # .ui ile diğer kısımdaki form eklentilerini kullanıcam
         self.ui.setupUi(self) #tasarımı çalıştırması için
+        
         self.ui.toplaButton.clicked.connect(self.hesapla)
 
 

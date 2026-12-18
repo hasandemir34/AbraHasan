@@ -67,6 +67,7 @@ class pencerem(QtWidgets.QMainWindow): #QMainWindow sınıfından miras alıyor.
         self.ui.tablokitaplar.setSelectionBehavior(QtWidgets.QAbstractItemView.SelectRows)#?
         self.ui.btnOdunc.clicked.connect(self.odunc_al)
         self.ui.btniade.clicked.connect(self.iade_et)
+        self.listele()
 
 
 #Bu fonksiyon, arka planda çalışacak işçileri (worker) üreten, iş bitince ortalığı temizleyen 
@@ -219,6 +220,7 @@ class pencerem(QtWidgets.QMainWindow): #QMainWindow sınıfından miras alıyor.
         ]
 
         tablo = self.ui.tablokitaplar
+        tablo.setColumnCount(len(sutunlar))
         tablo.setHorizontalHeaderLabels([baslik for _, baslik in sutunlar])
         tablo.setColumnWidth(0, 25)
         tablo.setColumnWidth(1, 180)
