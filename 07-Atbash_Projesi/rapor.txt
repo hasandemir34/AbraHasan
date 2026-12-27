@@ -23,3 +23,23 @@ Toplam geçen süre:  0.001
 Metin.txt dosyasındaki yazı Sifreli.txt dosyasına kayıt edildi.
 Toplam geçen süre:  0.001
 
+Şifreleme İşlemi Hakkında 
+İşlem Tarihi: 18.12.2026 21:21:54
+Metin.txt dosyasındaki yazı Sifreli.txt dosyasına kayıt edildi.
+Toplam geçen süre:  0.001
+
+Şifre Çözme İşlemi Hakkında 
+İşlem Tarihi: 18.12.2026 21:22:18
+Metin.txt dosyasındaki yazı Sifresiz.txt dosyasına kayıt edildi.
+Toplam geçen süre:  0.001
+
+Şifre Çözme İşlemi Hakkında 
+İşlem Tarihi: 18.12.2026 21:22:37
+Metin.txt dosyasındaki yazı Sifresiz.txt dosyasına kayıt edildi.
+Toplam geçen süre:  0.001
+
+Şifre Çözme İşlemi Hakkında 
+İşlem Tarihi: 18.12.2026 21:22:52
+Metin.txt dosyasındaki yazı Sifresiz.txt dosyasına kayıt edildi.
+Toplam geçen süre:  0.001
+

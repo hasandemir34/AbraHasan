@@ -15,6 +15,10 @@ class isci(QThread):
         super().__init__() 
         self.istek = istek 
 
+
+#emit() = Sinyali gönder.
+#connect() = Sinyali karşılayacak fonksiyona bağla.
+
     def run (self):
         context = zmq.Context()
         socket = context.socket(zmq.REQ)
@@ -55,13 +59,14 @@ class pencere(QtWidgets.QMainWindow):
 
     def istekGonder(self,istek,basarili_olursa):
 
-        worker=isci(istek)
-        worker.cevap_geldi.connect(basarili_olursa) 
+        worker=isci(istek)#işi yolladık
+        worker.cevap_geldi.connect(basarili_olursa)#istek göndere istek yollayanın başarılı olması halindeki durumu 
         worker.hata_geldi.connect(self.hataGoster)
 
-        worker.finished.connect(lambda: self.isciler.remove(worker)) #işi biten isciyi listeden siler. listeden bak tamamen değil.
+        worker.finished.connect(lambda: self.isciler.remove(worker)) #işi biten isciyi listeden çıkartır. 
+                                                                    #listeden bak tamamen değil.
             #.finished ile kapandığında sinyal üretilir
-            #lambda ile yerinde küçük fonk tanımlamak için. lambda olmasaydı kod okunurken worker direkt silinir ve kullanılmazdı. bu yüzden paketlem
+            #lambda ile yerinde küçük fonk tanımlamak için. lambda olmasaydı kod okunurken worker direkt silinir ve kullanılmazdı. bu yüzden paketleme
             # gibi düşünebilirsin onu 
                 
         worker.finished.connect(worker.deleteLater)
@@ -69,6 +74,7 @@ class pencere(QtWidgets.QMainWindow):
         self.isciler.append(worker)
         worker.start()
         
+#Python'da True, JSON'da true kullanılır.
 
     def listele(self):
 
@@ -86,7 +92,7 @@ class pencere(QtWidgets.QMainWindow):
             return
 
         hesaplar=cevap.get("hesaplar")# get var Çünkü "hesaplar" anahtarı bulunamazsa hata vermek yerine None döndürür.
-        if not isinstance(hesaplar, list): #isinstance() bir değişkenin belirli bir veri tipinde olup olmadığını kontrol eder. hesaplar list değilse
+        if not isinstance(hesaplar, list): #isinstance() bir değişkenin belirli bir veri tipinde olup olmadığını kontrol eder. hesaplar liste mi diyoruz not ile olumsuzu
             self.hataGoster("Sunucudan geçerli hesap listesi alınamadı.")
             return
 
@@ -107,7 +113,7 @@ class pencere(QtWidgets.QMainWindow):
 
         tablo.setColumnCount(len(sutunlar))
         tablo.setHorizontalHeaderLabels([baslik for _ , baslik in sutunlar]) #kolonlar oluştuktan sonra yazılmalı
-        tablo.setColumnWidth(0, 50)
+        tablo.setColumnWidth(0, 50)            #Buradaki _, ilk değeri kullanmayacağımızı ifade ediyor.
         tablo.setColumnWidth(1, 230)
         tablo.setColumnWidth(2, 150)
         tablo.setRowCount(len(hesaplar))
@@ -117,7 +123,9 @@ class pencere(QtWidgets.QMainWindow):
         #gelen verileri tabloya yazdığımız kısım
         for satir, kisi in enumerate(hesaplar):  
             for sutun, (alan, _) in enumerate(sutunlar):
-                tablo.setItem(satir, sutun, QtWidgets.QTableWidgetItem(str(kisi.get(alan, ""))))
+                tablo.setItem(satir, 
+                              sutun, 
+                              QtWidgets.QTableWidgetItem(str(kisi.get(alan, ""))))
 
     def hataGoster(self, mesaj):
         QtWidgets.QMessageBox.critical(self, "Bağlantı hatası", mesaj)

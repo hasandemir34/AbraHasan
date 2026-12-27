@@ -90,9 +90,6 @@ class pencerem(QtWidgets.QMainWindow): #QMainWindow sınıfından miras alıyor.
                "islem": "veriListele"  
            }
         
-        
-
-   
         #    self.worker = Worker(istek)
         #    self.worker.cevap_geldi.connect(self.verileri_goster)#Cevap gelirse → verileri_goster() çalışsın.
         #    self.worker.hata_geldi.connect(self.hata_goster)#Hata gelirse → hata_goster() çalışsın.
@@ -140,6 +137,7 @@ class pencerem(QtWidgets.QMainWindow): #QMainWindow sınıfından miras alıyor.
         # self.worker.hata_geldi.connect(self.hata_goster)
         # self.worker.start()
         self.istek_gonder(istek, self.ekleme_sonucu_goster)
+
 
     def odunc_al(self):
         satir = self.ui.tablokitaplar.currentRow()
@@ -192,6 +190,8 @@ class pencerem(QtWidgets.QMainWindow): #QMainWindow sınıfından miras alıyor.
         elif cevap.get("durum") == "basarili":
             QMessageBox.information(self, "Başarılı", cevap["mesaj"])
             self.ui.verigiris.clear()
+            self.listele()
+            
         else:
             self.hata_goster("Sunucudan geçersiz yanıt alındı.")
 

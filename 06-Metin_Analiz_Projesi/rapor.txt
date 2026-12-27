@@ -1,4 +1,4 @@
-deneme raporu
+
 ========== METİN OKUMA ==========
 TXT dosyası okundu.
 İşlem süresi: 0.001418 saniye
@@ -47,3 +47,47 @@ En çok kullanılan kelime: hasan (4 kez)
 Cümle sayısı: 2
 Ortalama kelime uzunluğu: 5.29
 Analiz süresi: 0.000674 saniye
+
+========== METİN OKUMA ==========
+TXT dosyası okundu.
+İşlem süresi: 0.005219 saniye
+
+========== KELİME ARAMA ==========
+Aranan kelime: hasan
+Eşleşme sayısı: 4
+Arama süresi: 0.001458 saniye
+
+========== METİN EKLEME ==========
+Metin başarıyla dosyaya eklendi.
+İşlem süresi: 0.000792 saniye
+
+========== METİN OKUMA ==========
+TXT dosyası okundu.
+İşlem süresi: 0.006033 saniye
+
+========== METİN ANALİZİ ==========
+Toplam kelime sayısı: 19
+En çok kullanılan kelime: hasan (4 kez)
+Cümle sayısı: 3
+Ortalama kelime uzunluğu: 5.21
+Analiz süresi: 0.003289 saniye
+
+========== KELİME ARAMA ==========
+Aranan kelime: erzurum
+Eşleşme sayısı: 0
+Arama süresi: 0.000325 saniye
+
+========== KELİME ARAMA ==========
+Aranan kelime: erzurumda
+Eşleşme sayısı: 1
+Arama süresi: 0.000300 saniye
+
+========== KELİME DEĞİŞTİRME ==========
+Eski kelime: erzurumda
+Yeni kelime: sakaryada
+Değiştirilen kelime sayısı: 1
+Değiştirme süresi: 0.000845 saniye
+
+========== METİN OKUMA ==========
+TXT dosyası okundu.
+İşlem süresi: 0.005392 saniye

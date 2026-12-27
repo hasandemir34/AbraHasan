@@ -12,14 +12,14 @@
       "kitapAdi": "Kürk Mantolu Madonna",
       "kitapYazari": "Sabahattin Ali",
       "kitapDurumu": "Rafta",
-      "kitapStok": 16
+      "kitapStok": 15
     },
     {
       "kitapid": 3,
       "kitapAdi": "Suç ve Ceza",
       "kitapYazari": "Fyodor Dostoyevski",
-      "kitapDurumu": "Ödünçte",
-      "kitapStok": 0
+      "kitapDurumu": "Rafta",
+      "kitapStok": 1
     },
     {
       "kitapid": 4,
@@ -96,21 +96,21 @@
       "kitapAdi": "Satranç",
       "kitapYazari": "Stefan Zweig",
       "kitapDurumu": "Rafta",
-      "kitapStok": 18
+      "kitapStok": 19
     },
     {
       "kitapid": 15,
       "kitapAdi": "Fareler ve İnsanlar",
       "kitapYazari": "John Steinbeck",
       "kitapDurumu": "Rafta",
-      "kitapStok": 10
+      "kitapStok": 9
     },
     {
       "kitapid": 16,
       "kitapAdi": "Beyaz Zambaklar Ülkesinde",
       "kitapYazari": "Grigory Petrov",
       "kitapDurumu": "Rafta",
-      "kitapStok": 4
+      "kitapStok": 8
     },
     {
       "kitapid": 17,
@@ -124,7 +124,7 @@
       "kitapAdi": "Sefiller",
       "kitapYazari": "Victor Hugo",
       "kitapDurumu": "Rafta",
-      "kitapStok": 3
+      "kitapStok": 5
     },
     {
       "kitapid": 19,
@@ -138,7 +138,7 @@
       "kitapAdi": "Küçük Prens",
       "kitapYazari": "Antoine de Saint-Exupéry",
       "kitapDurumu": "Rafta",
-      "kitapStok": 25
+      "kitapStok": 23
     },
     {
       "kitapid": 21,
@@ -146,6 +146,34 @@
       "kitapYazari": "hasan demir",
       "kitapDurumu": "Rafta",
       "kitapStok": 3
+    },
+    {
+      "kitapid": 22,
+      "kitapAdi": "python abra",
+      "kitapYazari": "hasan demir",
+      "kitapDurumu": "Rafta",
+      "kitapStok": 24
+    },
+    {
+      "kitapid": 23,
+      "kitapAdi": "hasan",
+      "kitapYazari": "ahmet",
+      "kitapDurumu": "Rafta",
+      "kitapStok": 11
+    },
+    {
+      "kitapid": 24,
+      "kitapAdi": "ali",
+      "kitapYazari": "ahmet",
+      "kitapDurumu": "Rafta",
+      "kitapStok": 11
+    },
+    {
+      "kitapid": 25,
+      "kitapAdi": "akska",
+      "kitapYazari": "hasha",
+      "kitapDurumu": "Rafta",
+      "kitapStok": 777
     }
   ]
 }

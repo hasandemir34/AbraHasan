@@ -20,6 +20,7 @@ while True:
         if istek.get("islem") == "listele":
 
             with (Path(__file__).parent / "hesap.json").open("r", encoding="utf-8") as dosya:
+                #C:/Proje/hesap.json
                 cevap = json.load(dosya)
         else:
             cevap = {"hata": "Geçersiz işlem isteği."}
